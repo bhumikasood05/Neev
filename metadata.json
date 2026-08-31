@@ -1,0 +1,6 @@
+{
+  "name": "Neev — Your Financial Second Opinion",
+  "description": "A financial decision-support and verification layer that analyzes financial offers against personal context to identify critical unknowns, assess decision readiness, and simulate deterministic scenarios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

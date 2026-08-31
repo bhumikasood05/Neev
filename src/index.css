@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   NEEV DESIGN SYSTEM — v2 "Premium Light"
+   Warm paper surfaces, a single refined indigo accent, near-black actions,
+   soft depth, calm motion. Restrained, editorial, trustworthy.
+   ========================================================================== */
+
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-2: #F6F6F5;
+  --border: rgba(17, 17, 20, 0.08);
+  --border-strong: rgba(17, 17, 20, 0.14);
+
+  --ink: #17171B;
+  --ink-soft: #3F3F46;
+  --muted: #71717A;
+  --faint: #A1A1AA;
+
+  /* single accent — refined indigo */
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: #EEF0FE;
+  --accent-ring: rgba(79, 70, 229, 0.18);
+
+  --shadow-soft: 0 1px 2px rgba(17, 17, 26, 0.04), 0 8px 24px -14px rgba(17, 17, 26, 0.14);
+  --shadow-lift: 0 2px 6px rgba(17, 17, 26, 0.06), 0 20px 48px -20px rgba(17, 17, 26, 0.20);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    /* barely-there warm/indigo ambience */
+    background-image:
+      radial-gradient(52rem 40rem at 100% -8%, rgba(79, 70, 229, 0.05), transparent 60%),
+      radial-gradient(48rem 40rem at -6% 4%, rgba(17, 17, 26, 0.03), transparent 55%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-ring); color: var(--ink); }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces
+   ------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
+}
+
+/* Soft tinted "feature" panel — replaces the old dark sections */
+.panel {
+  background: linear-gradient(180deg, #FFFFFF, #FBFBFD);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.panel-accent {
+  background:
+    radial-gradient(38rem 24rem at 12% -20%, rgba(79, 70, 229, 0.10), transparent 60%),
+    linear-gradient(180deg, #FCFCFE, #F7F7FB);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom: 1px solid var(--border);
+}
+
+.shadow-soft { box-shadow: var(--shadow-soft); }
+.shadow-lift { box-shadow: var(--shadow-lift); }
+
+.hairline { border-color: var(--border); }
+
+/* Fine dot texture for light hero */
+.dot-texture {
+  background-image: radial-gradient(rgba(17, 17, 26, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+/* ---------------------------------------------------------------------------
+   Accent helpers
+   ------------------------------------------------------------------------- */
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+.bg-accent-soft { background: var(--accent-soft); }
+.border-accent { border-color: var(--accent); }
+.ring-accent { box-shadow: 0 0 0 4px var(--accent-ring); }
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------------- */
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(17, 17, 26, 0.16), 0 8px 20px -12px rgba(17, 17, 26, 0.5);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  background: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(17, 17, 26, 0.18), 0 14px 28px -12px rgba(17, 17, 26, 0.55);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.24), 0 10px 22px -12px rgba(79, 70, 229, 0.6);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-soft);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — calm and minimal
+   ------------------------------------------------------------------------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.animate-fade-up { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.8s ease both; }
+.animate-float { animation: float-y 7s ease-in-out infinite; }
+.animate-float-slow { animation: float-y 10s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.18s; }
+.delay-4 { animation-delay: 0.24s; }
+.delay-5 { animation-delay: 0.30s; }
+.delay-6 { animation-delay: 0.36s; }
+.delay-7 { animation-delay: 0.42s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Range sliders — refined
+   ------------------------------------------------------------------------- */
+input[type="range"] { accent-color: var(--accent); }
+
+/* ---------------------------------------------------------------------------
+   Print
+   ------------------------------------------------------------------------- */
+@media print {
+  body { background: #fff !important; background-image: none !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-page-break { page-break-inside: avoid; }
+  .card, .panel, .panel-accent { box-shadow: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbar
+   ------------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #A1A1AA; background-clip: content-box; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
