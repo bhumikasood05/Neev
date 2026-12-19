@@ -165,7 +165,7 @@ export function getMetricExplanation(
         thresholdExplanation:
           'Demo Planning Heuristic:\n• <1.0 Month: High liquidity concern (Severe vulnerability)\n• 1.0–3.0 Months: Moderate buffer\n• >3.0 Months: Adequate emergency cushion',
         assumptions: [
-          'Assumes the ₹3,000 is held in an instantly withdrawable bank account or cash.',
+          `Assumes ${formatINR(savings)} is held in an instantly withdrawable bank account or cash.`,
           'Does not account for non-liquid assets or jewellery.',
         ],
       };
